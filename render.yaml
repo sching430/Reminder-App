@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: email-reminder-app
+    env: python
+    plan: free
+    buildCommand: "echo Build complete"
+    startCommand: "python3 app.py"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        fromService:
+          type: web
+          name: email-reminder-app
+          property: port
+      - key: POLL_SECONDS
+        value: 30
+      - key: APP_TIMEZONE
+        value: Asia/Kuala_Lumpur
+      - key: REMINDER_DB
+        value: reminders.db
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USE_TLS
+        value: true
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: FROM_EMAIL
+        value: gnihckes@gmail.com
+      - key: TO_EMAIL_DEFAULT
+        value: gnihckes@gmail.com
+      - key: SEED_RECIPIENT
+        value: gnihckes@gmail.com
+      - key: SEED_DEFAULT
+        value: true
